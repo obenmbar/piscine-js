@@ -6,9 +6,9 @@ const obj =Object.freeze( {
     bool: true,
     undef:undefined,
 })
-const nested =object.freeze({
-   arr :object.freeze([4,undefined,'2']),
-   obj :object.freeze({
+const nested = Object.freeze({
+   arr :Object.freeze([4,undefined,'2']),
+   obj :Object.freeze({
        str :"agadir",
        num : 33,
        bool : true
