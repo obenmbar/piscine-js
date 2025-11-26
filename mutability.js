@@ -4,7 +4,7 @@ const person = {
   country: 'US',
 };
 const clone1 = {...person};
-const clon2 = Object.assign({},person);
+const clone2 = Object.assign({},person);
 const samePerson = person;
 person.age++
 person.country='FR'
