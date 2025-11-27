@@ -11,9 +11,11 @@ const orbitale = {
 }
 
 const dogYears = (nom, age) => {
-    const anne = age / orbitale.earth_second
-    const agechien = anne * orbitale[nom] * 7
+    const anne = age / orbitale.earth_second / orbitale[nom]
+    const agechien = anne * 7
     const res = agechien.toFixed(2)
-    return Number(res)
+    return parseFloat(res)
 
 }
+
+console.log(dogYears("mercury", 2134835688))
