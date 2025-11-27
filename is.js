@@ -1,32 +1,16 @@
 
-const num = (n) => typeof (n) === "number";
-const nan = (n) => Number.isNaN(n);
-const str = (st) => typeof (st) === 'string';
-const bool = (val) => typeof (val) === "boolean";
-const undef = (val) => typeof (val) === "undefined";
-const def = function (va) {
-    return typeof (va) !== "undefined";
+const is = {
+    num :(n) => typeof (n) === "number",
+    nan:(n) => Number.isNaN(n),
+    str:(st) => typeof (st) === 'string',
+    bool: (val) => typeof (val) === "boolean",
+    undef:(val) => typeof (val) === "undefined",
+    def:function (va) {
+    return typeof (va) !== "undefined"
+},
+    arr:(arr)=> Array.isArray(arr),
+    obj:(object) => typeof (object) === "object" && !Array.isArray(object),
+    func:(funct) => typeof (funct) === "function",
+    truthy:(value) => !!value,
+    falsy:(val) => Boolean(val) === false,
 }
-function arr(arr) {
-    return Array.isArray(arr);
-}
-const obj = (object) => typeof (object) === "object" && !Array.isArray(object);
-const func = (funct) => typeof (funct) === "function";
-const truthy = (value) => !!value;
-const falsy = (val) => Boolean(val) === false;
-
-// const is = {
-//     num,
-//     nan,
-//     str,
-//     bool,
-//     undef,
-//     def,
-//     arr,
-//     obj,
-//     func,
-//     truthy,
-//     falsy,
-// }
-
-
