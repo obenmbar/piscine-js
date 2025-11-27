@@ -1,8 +1,8 @@
-const getAcceleration = (obj) => {
+const getAcceleration = (obj={}) => {
 
-    if (obj.F !== undefined && obj.m !== undefined) {
-        if (typeof (obj.F) === "number" && typeof (obj.m) === "number" && obj.m !== 0) {
-            return obj.F / obj.m
+    if (obj.f !== undefined && obj.m !== undefined) {
+        if (typeof (obj.f) === "number" && typeof (obj.m) === "number" && obj.m !== 0) {
+            return obj.f / obj.m
         }
     }
 
