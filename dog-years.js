@@ -13,7 +13,7 @@ const orbitale = {
 const dogYears = (nom, age) => {
     const anne = age / orbitale.earth_second
     const agechien = anne * orbitale[nom] * 7
-    res = agechien.toFixed(2)
+    const res = agechien.toFixed(2)
     return Number(res)
 
 }
