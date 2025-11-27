@@ -15,18 +15,18 @@ const func = (funct) => typeof (funct) === "function";
 const truthy = (value) => !!value;
 const falsy = (val) => Boolean(val) === false;
 
-const is = {
-    num,
-    nan,
-    str,
-    bool,
-    undef,
-    def,
-    arr,
-    obj,
-    func,
-    truthy,
-    falsy,
-}
+// const is = {
+//     num,
+//     nan,
+//     str,
+//     bool,
+//     undef,
+//     def,
+//     arr,
+//     obj,
+//     func,
+//     truthy,
+//     falsy,
+// }
 
 
