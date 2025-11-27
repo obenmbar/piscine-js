@@ -10,7 +10,7 @@ is.def = function (va) {
 }
 is.arr = (arr) => Array.isArray(arr)
 is.obj = (object) => typeof (object) === "object" && !Array.isArray(object) && object !== null
-is.func = (funct) => typeof (funct) === "function"
+is.fun = (funct) => typeof (funct) === "function"
 is.truthy = (value) => !!value
 is.falsy = (val) => Boolean(val) === false
 
