@@ -6,7 +6,7 @@ const sign = (a) => {
     }
     return 0
 } 
-const samsign = (a,b) => {
+const sameSign = (a,b) => {
     if(a*b >0) {
         return true
     }
