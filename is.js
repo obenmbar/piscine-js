@@ -9,7 +9,7 @@
         return typeof (va) !== "undefined"
     }
     is.arr = (arr) => Array.isArray(arr)
-    is.obj = (object) => typeof (object) === "object" && !Array.isArray(object) && +object !== 0
+    is.obj = (object) => typeof (object) === "object"
     is.func = (funct) => typeof (funct) === "function"
     is.truthy = (value) => !!value
     is.falsy = (val) => Boolean(val) === false
