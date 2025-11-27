@@ -7,7 +7,7 @@ const sign = (a) => {
     return 0
 } 
 const sameSign = (a,b) => {
-    if(a*b >0) {
+    if(a*b >=0) {
         return true
     }
     return false
