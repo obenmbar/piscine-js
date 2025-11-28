@@ -5,7 +5,7 @@ const setToStr = (set) => [...set].join('')
 const strToArr = (str) => str.split('')
 const strToSet = (str) => new Set(str)
 const mapToObj = (map) => Object.fromEntries(map.entries())
-const objToArr = (obj) => Object.entries(obj)
+const objToArr = (obj) => Object.values(obj)
 const objToMap = (objm) => new Map(Object.entries(objm))
 const arrToObj = (arr) => { return { ...arr } }
 const strToObj = (str) => Object.assign({}, str)
