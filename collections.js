@@ -23,10 +23,11 @@ const superTypeOf = (value) => {
     if (value instanceof Set) {
         return "Set"
     }
+    if (value === undefined) {
+        return "undefined"
+    }
     let result = typeof (value)
     return result.charAt(0).toUpperCase() + result.slice(1)
 }
-
-
-
+console.log(superTypeOf(undefined))
 
