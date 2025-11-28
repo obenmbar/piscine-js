@@ -5,7 +5,7 @@ const blockChain = (data, prev = { index: 0, hash: '0' }) => {
     const hash = hashCode(string_to_hach)
     const block = {
         index,
-        hash: string_to_hach,
+        hash,
         data,
         prev,
         chain: (newdata) => {
