@@ -33,7 +33,7 @@ const divide = (a, b) => {
 
     let A = Math.abs(a)
     let B = Math.abs(b)
-    while (A > 0) {
+    while (A > B) {
         A -= B
         i++
     }
@@ -57,5 +57,5 @@ const modulo = (a, b) => {
     }
     return (a - b < 0) ? a : modulo(a - b, b)
 }
-console.log(divide(34, 38))
+console.log(divide(78, 34))
 
