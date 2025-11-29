@@ -1,6 +1,10 @@
-const indexOf = (arr, va) => {
+const indexOf = (arr, va, i=0) => {
     let index = 0
     for (let char of arr) {
+        if (index<i) {
+            index++
+            continue
+        }
         if (char === va) {
             return index
         }
@@ -8,10 +12,12 @@ const indexOf = (arr, va) => {
     }
     return -1
 }
-const lastIndexOf = (arr, val) => {
-    for (let i = arr.length - 1; i >= 0; i--) {
-        return (arr[i] === val) ? i : -1
+const lastIndexOf = (arr, val,end = arr.length-1) => {
+
+    for (let i = end ; i >= 0; i--) {
+      if (arr[i] === val)return i
     }
+    return -1
 }
 
 const includes = (arr, val) => {
@@ -21,3 +27,4 @@ const includes = (arr, val) => {
     return false
 }
 
+  
