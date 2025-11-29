@@ -1,7 +1,7 @@
 const multiply = (a, b) => {
     let i = 0
     let res = 0
- 
+let valid = (a < 0 && b < 0 || (a > 0 && b > 0)) 
     if (a < 0) {
         a = -a
     }
@@ -14,21 +14,20 @@ const multiply = (a, b) => {
         i++
     }
 
-    if (a<0 || b <0 && (a>0 || b>0)) {
-        return -res
-    }
-    return res
+    if (valid) return res
+    return -res
 }
 
 const divide = (a, b) => {
     let i = 0
+    let valid = (a < 0 && b < 0 || (a > 0 && b > 0)) 
     if (b === 0 && a !== 0) {
         return Infinity
     }
     if (b === 0 && a !== 0) {
         return -Infinity
     }
-  let valid = (a<0 || b <0 && (a>0 || b>0))
+
 
     let A = Math.abs(a)
     let B = Math.abs(b)
@@ -37,26 +36,24 @@ const divide = (a, b) => {
         i++
     }
 
-    if (valid) {
-        return -i
-    }
-    return i
+ if (valid) return i
+    return -i
 
 }
 const modulo = (a, b) => {
     if (b === 0) {
         return 0
     }
-   if (a <0){
-    return -modulo(-a,b)
-   }
-   if (a <0 && b<0){
-    return modulo(-a,-b)
-   }
-   if (b<0){
-    return  modulo(a,-b)
-   }
-    return (a-b < 0 ) ? a : modulo(a - b, b)
+    if (a < 0) {
+        return -modulo(-a, b)
+    }
+    if (a < 0 && b < 0) {
+        return modulo(-a, -b)
+    }
+    if (b < 0) {
+        return modulo(a, -b)
+    }
+    return (a - b < 0) ? a : modulo(a - b, b)
 }
-console.log(multiply(-123,-22))
+console.log(multiply(-123, 22))
 
