@@ -1,6 +1,6 @@
 const indexOf = (arr, va) => {
     let index = 0
-    for (char of arr) {
+    for (let char of arr) {
         if (char === va) {
             return index
         }
@@ -15,7 +15,7 @@ const lastIndexOf = (arr, val) => {
 }
 
 const includes = (arr, val) => {
-    for (char of arr) {
+    for (let char of arr) {
         if (char === val) return true
     }
     return false
