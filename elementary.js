@@ -27,12 +27,12 @@ const divide = (a, b) => {
     if (b === 0 && a !== 0) {
         return -Infinity
     }
-    if (a < b) {
-        return 0
-    }
-
+   
     let A = Math.abs(a)
     let B = Math.abs(b)
+    if (A < B) {
+        return 0
+    }
     while (A > B) {
         A -= B
         i++
@@ -57,5 +57,5 @@ const modulo = (a, b) => {
     }
     return (a - b < 0) ? a : modulo(a - b, b)
 }
-console.log(divide(78, 34))
+console.log(divide(-123, 22))
 
