@@ -1,7 +1,7 @@
 const multiply = (a, b) => {
     let i = 0
     let res = 0
-    let valid = a * b
+  let valid = (a<0 && b<0)
     if (a < 0) {
         a = -a
     }
@@ -14,7 +14,7 @@ const multiply = (a, b) => {
         i++
     }
 
-    if (valid < 0) {
+    if (valid) {
         return -res
     }
     return res
@@ -28,7 +28,7 @@ const divide = (a, b) => {
     if (b === 0 && a !== 0) {
         return -Infinity
     }
-    let valid = a * b
+  let valid = (a<0 && b<0) 
 
     let A = Math.abs(a)
     let B = Math.abs(b)
@@ -37,7 +37,7 @@ const divide = (a, b) => {
         i++
     }
 
-    if (valid < 0) {
+    if (valid) {
         return -i
     }
     return i
