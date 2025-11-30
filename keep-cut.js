@@ -23,6 +23,9 @@ const cutFirstLast = (str) => {
 }
 
 const keepFirst = (str) => {
+       if (str.length <= 2){
+        return str
+    }
     let result =""
     let i = 0
    while (i < 2){
@@ -32,6 +35,9 @@ const keepFirst = (str) => {
  return result
 }
 const keepLast =(str)  => {
+       if (str.length <= 2){
+        return str
+    }
     let result = ''
     for (let i = str.length -2 ; i < str.length ; i++){
     result += str[i]
@@ -43,3 +49,4 @@ const keepFirstLast = (str) => {
    res = keepFirst(str) + keepLast(str)
    return res
 }
+console.log(keepFirst("o"))
