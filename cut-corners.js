@@ -1,6 +1,6 @@
 const round = (n) => {
     if (n > 9999999999) {
-        return parseInt(n)
+        return n
     }
     let count = 0
     if (n === Infinity) {
@@ -22,7 +22,7 @@ const round = (n) => {
 
 const ceil = (n) => {
     if (n > 9999999999) {
-        return parseInt(n)
+        return n
     }
     if (n === Infinity) {
         return 1 / 0
@@ -44,7 +44,7 @@ const ceil = (n) => {
 
 const floor = (n) => {
     if (n > 9999999999) {
-        return parseInt(n)
+        return n
     }
     if (n === 1 / 0) {
         return 1 / 0
@@ -64,8 +64,8 @@ const floor = (n) => {
     return count
 }
 const trunc = (n) => {
-    if (n > 9999999999) {
-        return parseInt(n)
+    if (n > 9999999999 || n < 9999999999) {
+        return n
     }
     if (n === Infinity) {
         return 1 / 0
