@@ -69,5 +69,3 @@ const trunc = (n) => {
     } 
     return (n<0) ? -count : count
 }
-
-console.log(trunc(8.999999999999999))
