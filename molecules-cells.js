@@ -22,7 +22,7 @@ const RNA = (str) => {
     return result
 }
 const DNA = (str) => {
-    const map = new Map([['G', 'C'], ['C', 'G'], ['T', 'A'], ['A', 'U']])
+    const map = new Map([['G', 'C'], ['C', 'G'], ['U', 'A'], ['A', 'T']])
     let result = ''
     for (let val of str) {
         if (!map.has(val)) {
@@ -33,4 +33,5 @@ const DNA = (str) => {
     }
     return result
 }
-console.log(RNA('TAGC'))
+
+console.log(DNA('AUCG'))
