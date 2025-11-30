@@ -28,4 +28,3 @@ const flat = (arr, n = 1) => {
     }
     return arr
 }
-console.log(flat([1]))
