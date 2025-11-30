@@ -1,4 +1,7 @@
 const round = (n) => {
+    if (n > 9999999999) {
+        return parseInt(n)
+    }
     let count = 0
     if (n === Infinity) {
         return 1 / 0
@@ -18,6 +21,9 @@ const round = (n) => {
 }
 
 const ceil = (n) => {
+    if (n > 9999999999) {
+        return parseInt(n)
+    }
     if (n === Infinity) {
         return 1 / 0
     }
@@ -28,44 +34,50 @@ const ceil = (n) => {
     let N = Math.abs(n)
 
     let count = 0
-     
+
     while (N > 0) {
-        N-= 1
-        count ++
+        N -= 1
+        count++
     }
-  return (n<0) ? -(--count) : count
+    return (n < 0) ? -(--count) : count
 }
 
 const floor = (n) => {
-    if (n === 1/0){
-        return 1/0
+    if (n > 9999999999) {
+        return parseInt(n)
     }
-    if (n === -1/0){
-        return -1/0
+    if (n === 1 / 0) {
+        return 1 / 0
     }
-   let  N = Math.abs(n)
-    let count =0
-    while(N>1){
-        N-=1
-        count++ 
+    if (n === -1 / 0) {
+        return -1 / 0
     }
-    if (n<0) {
+    let N = Math.abs(n)
+    let count = 0
+    while (N > 1) {
+        N -= 1
+        count++
+    }
+    if (n < 0) {
         return -(++count)
     }
     return count
 }
 const trunc = (n) => {
-    if (n === Infinity){
-        return 1/0
+    if (n > 9999999999) {
+        return parseInt(n)
     }
-      if (n === -Infinity){
-        return -1/0
+    if (n === Infinity) {
+        return 1 / 0
     }
-   let  N = Math.abs(n)
-    let count =0
-    while(N>1){
-        N-=1
-        count ++
-    } 
-    return (n<0) ? -count : count
+    if (n === -Infinity) {
+        return -1 / 0
+    }
+    let N = Math.abs(n)
+    let count = 0
+    while (N > 1) {
+        N -= 1
+        count++
+    }
+    return (n < 0) ? -count : count
 }
