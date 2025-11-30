@@ -14,9 +14,9 @@ const split = (str, sep = '') => {
             }
             result += val
         }
-        if (result !== '') {
+  
             arr.push(result)
-        }
+       
         return arr
     }
 
@@ -32,9 +32,9 @@ const split = (str, sep = '') => {
         result += str[v]
     }
 
-    if (result !== '') {
+ 
         arr.push(result)
-    }
+ 
     return arr
 }
 const check = (str, index, sep) => {
@@ -64,4 +64,4 @@ const join = (arr, sep = '') => {
 }
 
 
-console.log(split('ggg - ddd - b', ' - '))
+console.log(split('ee,ff,g,hhh', ','))
