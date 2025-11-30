@@ -8,7 +8,7 @@ const flat = (arr, n = 1) => {
         newarray = []
         for (let va = 0; va < arr.length; va++) {
             element = arr[va]
-            if (!(va in element)) {
+            if (!(va in arr)) {
                 continue;
             }
             if (Array.isArray(element)) {
@@ -28,3 +28,4 @@ const flat = (arr, n = 1) => {
     }
     return arr
 }
+console.log(flat([1]))
