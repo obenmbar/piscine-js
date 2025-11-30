@@ -65,7 +65,7 @@ const floor = (n) => {
 }
 const trunc = (n) => {
     let big = Number(0xfffffffff)
-if (n<big) {
+if (n<=big && n >= -big) {
       if (n === Infinity) {
         return 1 / 0
     }
@@ -80,7 +80,11 @@ if (n<big) {
     }
    
     return (n < 0) ? -count : count
+}else {
+    let half = n /=2
+    let resu = trunc(half)
+    return resu*2
 }
-return n
+
   
 }
