@@ -1,3 +1,4 @@
+
 const RNA = (str) => {
     let result = ''
     for (let val of str) {
@@ -9,9 +10,9 @@ const RNA = (str) => {
                 result += 'C'
                 break;
             case 'A':
-                result += 'T'
+                result += 'U'
                 break;
-            case 'U':
+            case 'T':
                 result += 'A'
                 break;
             default:
@@ -21,14 +22,15 @@ const RNA = (str) => {
     return result
 }
 const DNA = (str) => {
-   const map =  new Map([[ 'G' ,  'C'] ,[ 'C'  , 'G'], [ 'T' , 'A'],[ 'A' , 'U']])
-   let result=''
-   for (let val of str) {
-    if (!map.has(val)){
-        return str;
-        
+    const map = new Map([['G', 'C'], ['C', 'G'], ['T', 'A'], ['A', 'U']])
+    let result = ''
+    for (let val of str) {
+        if (!map.has(val)) {
+            return str;
+
+        }
+        result += map.get(val)
     }
-    result += map.get(val)
-   }
-   return result
+    return result
 }
+console.log(RNA('TAGC'))
