@@ -42,7 +42,6 @@ const check = (str, index, sep) => {
     let b = 0
     for (let i = index; i < str.length; i++) {
         if (b === sep.length) {
-            console.log(sephelp)
             break
         }
         sephelp += str[i]
@@ -64,4 +63,3 @@ const join = (arr, sep = '') => {
 }
 
 
-console.log(split('ee,ff,g,hhh', ','))
