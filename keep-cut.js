@@ -45,10 +45,11 @@ const keepLast = (str) => {
     return result
 }
 const keepFirstLast = (str) => {
-    if (str.length <= 2) {
+    if (str.length <= 4) {
         return str
     }
     let res = String()
     res = keepFirst(str) + keepLast(str)
     return res
 }
+console.log(keepFirstLast("othmane"))
