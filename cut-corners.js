@@ -83,4 +83,3 @@ const trunc = (n) => {
     if (N*10 > 999999999) return n
     return (n < 0) ? -count : count
 }
-console.log(Math.trunc(4294967295999999999))
