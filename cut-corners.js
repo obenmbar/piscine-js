@@ -80,6 +80,6 @@ const trunc = (n) => {
         N -= 1
         count++
     }
-    if (N*10 > 999999999) return n
+    if (N*10 > 9999999999) return n
     return (n < 0) ? -count : count
 }
