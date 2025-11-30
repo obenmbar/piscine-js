@@ -19,15 +19,15 @@ const round = (n) => {
         }
         return (N < 0.5) ? count : ++count
     } else {
-        let half = n / 2
-        let resu = round(half)
-        return resu * 2
+        let half = n - Number(0xfffffffff)
+        let resu = trunc(half)
+        return resu +0xfffffffff
     }
 }
 
 const ceil = (n) => {
     let big = Number(0xfffffffff)
-    if (n < big && n > -big) {
+    if (n <big && n >-big) {
         if (n === Infinity) {
             return 1 / 0
         }
@@ -45,9 +45,9 @@ const ceil = (n) => {
         }
         return (n < 0) ? -(--count) : count
     } else {
-        let half = n / 2
-        let resu = ceil(half)
-        return resu * 2
+  let half = n - Number(0xfffffffff)
+        let resu = trunc(half)
+        return resu +0xfffffffff
     }
 
 }
@@ -73,14 +73,14 @@ const floor = (n) => {
         }
         return count
     } else {
-        let half = n / 2
-        let resu = floor(half)
-        return resu * 2
+        let half = n - Number(0xfffffffff)
+        let resu = trunc(half)
+        return resu +0xfffffffff
     }
 }
 const trunc = (n) => {
     let big = Number(0xfffffffff)
-    if (n < big && n > -big) {
+    if (n < big && n >-big) {
         if (n === Infinity) {
             return 1 / 0
         }
@@ -96,9 +96,9 @@ const trunc = (n) => {
 
         return (n < 0) ? -count : count
     } else {
-        let half = n / 2
+        let half = n - Number(0xfffffffff)
         let resu = trunc(half)
-        return resu * 2
+        return resu +0xfffffffff
     }
 
 
