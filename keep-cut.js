@@ -16,37 +16,39 @@ const cutLast = (str) => {
 }
 const cutFirstLast = (str) => {
     let res = ''
- for (let i= 2 ; i < str.length -2; i++){
-    res += str[i]
- }
- return res
+    for (let i = 2; i < str.length - 2; i++) {
+        res += str[i]
+    }
+    return res
 }
 
 const keepFirst = (str) => {
-       if (str.length <= 2){
+    if (str.length <= 2) {
         return str
     }
-    let result =""
+    let result = ""
     let i = 0
-   while (i < 2){
-    result += str[i]
-    i++
-   }
- return result
+    while (i < 2) {
+        result += str[i]
+        i++
+    }
+    return result
 }
-const keepLast =(str)  => {
-       if (str.length <= 2){
+const keepLast = (str) => {
+    if (str.length <= 2) {
         return str
     }
     let result = ''
-    for (let i = str.length -2 ; i < str.length ; i++){
-    result += str[i]
+    for (let i = str.length - 2; i < str.length; i++) {
+        result += str[i]
     }
     return result
 }
 const keepFirstLast = (str) => {
-    let res =String()
-   res = keepFirst(str) + keepLast(str)
-   return res
+    if (str.length <= 2) {
+        return str
+    }
+    let res = String()
+    res = keepFirst(str) + keepLast(str)
+    return res
 }
-console.log(keepFirst("o"))
