@@ -25,9 +25,9 @@ const split = (str, sep = '') => {
             if (check(str, v, sep)) {
                 arr.push(result)
                 result = ''
-                    continue
+                v+= sep.length
+                
             }
-        
         }
         result += str[v]
     }
@@ -42,7 +42,7 @@ const check = (str, index, sep) => {
     let b = 0
     for (let i = index; i < str.length; i++) {
         if (b === sep.length) {
-            
+            console.log(sephelp)
             break
         }
         sephelp += str[i]
@@ -50,17 +50,18 @@ const check = (str, index, sep) => {
     }
     return sephelp === sep
 }
- const join = (arr, sep ='') => {
-    let result =''
-    if (arr.length===0) {
+const join = (arr, sep = '') => {
+    let result = ''
+    if (arr.length === 0) {
         return arr
     }
 
-    for (let i = 0; i < arr.length -1 ; i++){
-     result +=  arr[i] + sep
+    for (let i = 0; i < arr.length - 1; i++) {
+        result += arr[i] + sep
     }
-    result += arr[arr.length-1]
+    result += arr[arr.length - 1]
     return result
- }
+}
 
 
+console.log(split('ggg - ddd - b', ' - '))
