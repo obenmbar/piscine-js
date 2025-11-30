@@ -64,7 +64,10 @@ const floor = (n) => {
     return count
 }
 const trunc = (n) => {
-    if (n > 9999999999 || n < 9999999999) {
+    if (n > 9999999999 || n < -9999999999) {
+        return n
+    }
+    if (n * 10 > 9999999999 ||n * 10 < -999999999 ) {
         return n
     }
     if (n === Infinity) {
