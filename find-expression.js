@@ -15,8 +15,8 @@ const findPath = (num, path, number) => {
     if (num > number) {
         return undefined
     }
-    const add4 = '+4'
-    const mul2 = '*2'
+    const add4 = ' +4'
+    const mul2 = ' *2'
 
     let result1 = findPath(num + 4, path + add4, number)
     if (result1 !== undefined) {
