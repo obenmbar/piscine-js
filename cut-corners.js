@@ -1,5 +1,5 @@
 const round = (n) => {
-    if (n > 9999999999) {
+    if (n > 9999999999 || n < -9999999999) {
         return n
     }
     let count = 0
@@ -21,7 +21,7 @@ const round = (n) => {
 }
 
 const ceil = (n) => {
-    if (n > 9999999999) {
+     if (n > 9999999999 || n < -9999999999) {
         return n
     }
     if (n === Infinity) {
@@ -67,9 +67,7 @@ const trunc = (n) => {
     if (n > 9999999999 || n < -9999999999) {
         return n
     }
-    if (n * 10 > 9999999999 ||n * 10 < -999999999 ) {
-        return n
-    }
+
     if (n === Infinity) {
         return 1 / 0
     }
@@ -82,5 +80,7 @@ const trunc = (n) => {
         N -= 1
         count++
     }
+    if (N*10 > 999999999) return n
     return (n < 0) ? -count : count
 }
+console.log(Math.trunc(4294967295999999999))
