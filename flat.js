@@ -7,13 +7,13 @@ const flat = (arr, n = 1) => {
     while (index < n) {
         newarray = []
         for (let va = 0; va < arr.length; va++) {
-            element = arr[va]
+          let  element = arr[va]
             if (!(va in arr)) {
                 continue;
             }
             if (Array.isArray(element)) {
                 for (let ind = 0; ind < element.length; ind++) {
-                    value = element[ind]
+                    let value = element[ind]
                     if (!(ind in element)) {
                         continue;
                     }
