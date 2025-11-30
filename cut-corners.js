@@ -43,7 +43,7 @@ const floor = (n) => {
     if (n === -1/0){
         return -1/0
     }
-    N = Math.abs(n)
+   let  N = Math.abs(n)
     let count =0
     while(N>1){
         N-=1
@@ -61,7 +61,7 @@ const trunc = (n) => {
       if (n === -Infinity){
         return -1/0
     }
-    N =Math.abs(n)
+   let  N = Math.abs(n)
     let count =0
     while(N>1){
         N-=1
