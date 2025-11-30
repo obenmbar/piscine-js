@@ -25,8 +25,8 @@ const split = (str, sep = '') => {
             if (check(str, v, sep)) {
                 arr.push(result)
                 result = ''
-                v+= sep.length
-                
+                v+= sep.length-1
+                continue
             }
         }
         result += str[v]
