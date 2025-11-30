@@ -64,7 +64,7 @@ const floor = (n) => {
     return count
 }
 const trunc = (n) => {
-    let big = 0xfffffffff
+    let big = Number(0xfffffffff)
 if (n<big) {
       if (n === Infinity) {
         return 1 / 0
@@ -78,7 +78,7 @@ if (n<big) {
         N -= 1
         count++
     }
-    if (N*10 > 9999999999) return n
+   
     return (n < 0) ? -count : count
 }
 return n
