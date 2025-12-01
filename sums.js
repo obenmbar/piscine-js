@@ -7,7 +7,7 @@ const sums = (number) => {
     const allpartition = []
 
     find(number , partition, allpartition, 1)
-
+     allpartition.pop()
     return allpartition
 }
 const find = (rest, partition, allpartition, min) => {
@@ -24,4 +24,3 @@ const find = (rest, partition, allpartition, min) => {
         partition.pop()
     }
 }
-console.log(sums(4))
