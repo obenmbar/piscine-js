@@ -5,14 +5,9 @@ const sameAmount = (str, reg1, reg2) => {
 
     const nreg2 = str.match(reg2)
     
-    if (nreg1 === null && nreg2 === null) {
+    if (nreg1 === null || nreg2 === null) {
         return false
     }
-    if (nreg2 === null) {
-        nreg2.length = 0
-    }
-    if (nreg1 === null) {
-        nreg1.length = 0
-    }
+
     return (nreg1.length === nreg2.length)
 }
