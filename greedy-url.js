@@ -1,5 +1,5 @@
 const getURL = (dataSet) => {
-    const pattern = /https?:\/\/\S+?/g
+    const pattern = /https?:\/\/\S+/g
     return dataSet.match(pattern) || []
 }
 const greedyQuery = (dataSet) => {
