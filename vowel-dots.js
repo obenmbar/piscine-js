@@ -2,7 +2,7 @@ const vowelDots = (str) => {
     let vowels = /[aeoiu]/gi
     let result = ''
     for (let value of str) {
-     if (vowels.test(value)){
+     if (value.match(vowels)){
         result+=value+'.'
         continue
      }
@@ -10,3 +10,4 @@ const vowelDots = (str) => {
     }
     return result
 }
+console.log(vowelDots("othmane"))
