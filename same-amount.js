@@ -4,7 +4,7 @@ const sameAmount = (str, reg1, reg2) => {
     const nreg1 = str.match(reg1)
 
     const nreg2 = str.match(reg2)
-    i
+    
     if (nreg1 === null && nreg2 === null) {
         return false
     }
