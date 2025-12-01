@@ -1,6 +1,6 @@
 const ionOut = (str) => {
-  const pattern = /ion/g
-  const res = str.split(' ')
+  const pattern = /(?<=t)ion/g
+  const res = str.split(/\s+/)
   const arr = []
   for (let val of res) {
    if (val.match(pattern)){
@@ -9,4 +9,3 @@ const ionOut = (str) => {
   }
   return arr
 }
-console.log(ionOut('othmaion ionne ionhhh'))
