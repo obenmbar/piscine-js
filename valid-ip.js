@@ -1,15 +1,63 @@
-const findIP = (ipadres) => {
-    const OCTET_PATTERN = '(?:0|[1-9]\\d?|1\\d{2}|2[0-4]\\d|25[0-5])';
 
-    const PORT_PATTERN = '(?::(?:6553[0-5]|655[0-2]\\d|65[0-4]\\d{2}|6[0-4]\\d{3}|[1-5]\\d{4}|[1-9]\\d{0,3}|0))';
 
-    const regex = new RegExp(
-        OCTET_PATTERN +
-        '(?:\\.' + OCTET_PATTERN + '){3}' +
-        PORT_PATTERN + '?',
-        'g'
-    );
+const findIP = (str) => {
+  
+    const regex = /(\d+)\.(\d+)\.(\d+)\.(\d+):?(\d*)/g;
+    
+    const bigarr = [];
+    let match;
 
-    return ipadres.match(regex) || [];
-};
+   
+    while ((match = regex.exec(str)) !== null) {
+       
+        bigarr.push(match);
+        
+    }
+    console.log(bigarr)
+    const res = [];
 
+   
+    for (const matchArray of bigarr) {
+        let isValid = true;
+        
+       
+        for (let k = 1; k <= 4; k++) {
+            const octet = matchArray[k];
+            const num = Number(octet);
+            
+            
+            if (octet.length > 1 && octet.startsWith('0')) {
+                isValid = false;
+                break;
+            }
+            
+   
+            if (num < 0 || num > 255) {
+                isValid = false;
+                break;
+            }
+        }
+        
+    
+        const portString = matchArray[5];
+        if (isValid && portString !== "") {
+            const portNum = Number(portString);
+
+        
+            if (portString.length > 1 && portString.startsWith('0')) {
+                 isValid = false;
+            }
+           
+            else if (portNum < 0 || portNum > 65535) {
+                isValid = false;
+            }
+        }
+        
+   
+        if (isValid) {
+            res.push(matchArray[0]);
+        }
+    }
+
+    return res;
+}
