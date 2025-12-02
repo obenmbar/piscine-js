@@ -1,13 +1,38 @@
+const PARAM_COUNT_PATTERN = /[?&][^=]+=[^&]+/g;
+
+
+
 const getURL = (dataSet) => {
     const pattern = /https?:\/\/\S+/g
     return dataSet.match(pattern) || []
 }
+
 const greedyQuery = (dataSet) => {
-    const pattern =/https?:\/\/([-\w]+)\.([-\w]+?)(\/\w*)*\?([-\w=,\[\]]+=[-\w=,\[\]]+)(\&[-\w=,\[\]]+=[-\w=,\[\]]+){2,}/g
-    return dataSet.match(pattern) || []
-}
+   
+    const allUrls = getURL(dataSet);
+    
+   
+    const result = allUrls.filter(url => {
+        return countParams(url) >= 3;
+    });
+
+    return result;
+};
+
+
 const notSoGreedy = (dataSet) => {
-    /https?:\/\/([-\w]+)\.([-\w]+?)(\/\w*)*\?([-\w=,\[\]]+=[-\w=,\[\]]+)(\&[-\w=,\[\]]+=[-\w=,\[\]]+){1,2}/g
-    return dataSet.match(pattern) || []
-}   
-console.log(greedyQuery("https://heloo.com?how=come&same=[123,21]&you=nextperson&id=123312&next=123DSAD&ok=true&notOk=true',"))
+ 
+    const allUrls = getURL(dataSet);
+
+    const result = allUrls.filter(url => {
+        const count = countParams(url);
+        return count === 2 || count === 3;
+    });
+    
+    return result;
+};   
+
+const countParams = (url) => {
+    const matches = url.match(PARAM_COUNT_PATTERN);
+    return matches ? matches.length : 0;
+};
