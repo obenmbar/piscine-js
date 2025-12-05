@@ -10,7 +10,7 @@ const firstDayWeek = (number, yearString) => {
     }
     janfirst.setDate(1 + daysToAdd)
     const targetdate = janfirst
-    const daysoffset = (number - 1) * 7
+    const daysoffset = (number - 2) * 7
     targetdate.setDate(targetdate.getDate() + daysoffset)
     if (targetdate.getFullYear() !== year) {
         return `01-01-${year}`
@@ -24,3 +24,4 @@ const firstDayWeek = (number, yearString) => {
     return `${formattedday}-${formattedMonth}-${finalyears}`
 }
 console.log(firstDayWeek(1, '1000'))
+console.log(firstDayWeek(52, '1000'))
