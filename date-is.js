@@ -1,5 +1,6 @@
 const isValid = (date) => {
-    if ((date instanceof Date) && !isNaN(date) || typeof(date) ===  "number") {
+    if ((date instanceof Date) && !isNaN(date) || typeof(date) ===  "number" && !isNaN(date)){
+
         return true
     }
 
@@ -33,3 +34,4 @@ const isPast = (date) => {
     }
     return false 
 }
+console.log(isValid(NaN))
