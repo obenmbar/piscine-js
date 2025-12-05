@@ -2,7 +2,7 @@ const matchCron = (str , date) => {
     if (typeof(str)!== "string" || !(date instanceof Date)){
         return false 
     }
-    const arr = str.split('')
+    const arr = str.split(' ')
 let isvalide = false
     if (arr[0]===date.getMinutes()){
        isvalide= true
