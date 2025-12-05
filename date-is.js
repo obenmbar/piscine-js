@@ -20,7 +20,7 @@ const isBefore = (Date1, Date2) => {
     return false 
 }
 const isFuture = (date) => {
-    const now =  new Date()
+    const now =  Date.UTCnow()
     if (isValid(Date)) {
       return now < date
     }
