@@ -22,7 +22,7 @@ const matchCron = (str, date) => {
     } else if (arr[2] !== '*') {
         return  false
     }
-    if (arr[3] === String(date.getFullYear())) {
+    if (arr[3] === String(date.getMonth()+1)) {
         isvalide = true
     } else if (arr[3] !== '*') {
         return  false
