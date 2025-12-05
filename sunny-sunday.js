@@ -1,6 +1,5 @@
 const sunnySunday = (date) => {
 
-
     const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
     let day = date.getDay()
     if (day === 0) {
