@@ -1,9 +1,9 @@
 const dayOfTheYear = (date) => {
 
-    let count = 2
+    let count = 1
    
 
-    while(date.getMonth() !== 0 || date.getDate() !== 1) {
+    while(date.getUTCMonth() !== 0 || date.getUTCDate() !== 1) {
    
         date.setDate(date.getDate() - 1)
         
@@ -15,4 +15,3 @@ const dayOfTheYear = (date) => {
     return count 
 }
 
-console.log(dayOfTheYear(new Date('1664-08-09')))
