@@ -12,8 +12,10 @@ const upperCasingStates = (str) => {
     for (let va = 0 ; va <res.length ; va++) {
       if (va !== res.length -1){
         resu += res[va][0].toUpperCase() + res[va].slice(1) +' '
+      }else {
+         resu += res[va][0].toUpperCase() + res[va].slice(1) 
       }
-      resu += res[va][0].toUpperCase() + res[va].slice(1) 
+     
     }
     return resu
   })
