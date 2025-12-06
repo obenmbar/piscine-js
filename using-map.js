@@ -34,7 +34,6 @@ const fahrenheitToCelsius = (arr) => {
   return result
 }
 
-console.log(fahrenheitToCelsius(['68°F', '59°F', '25°F']));
 
 const trimTemp = (arrobj) => {
   return arrobj.map((value) => {
@@ -49,5 +48,12 @@ const trimTemp = (arrobj) => {
 
 const tempForecasts = (arr) => {
   const newarr = trimTemp(arr)
-  return newarr.map((value) => `${fahrenheitToCelsius([value.temperature])}elsius in ${value.city}, ${value.state}`)
+  return newarr.map((value) => `${fahrenheitToCelsius([value.temperature])}elsius in ${upperCasingStates([value.city])}, ${upperCasingStates([value.state])}`)
 }
+console.log(tempForecasts([
+  {
+    city: 'Pasadena',
+    temperature: ' 101 °F',
+    state: 'california',
+    region: 'West',
+  },]));
