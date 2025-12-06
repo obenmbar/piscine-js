@@ -20,8 +20,8 @@ const filter5Vowels = (text) => {
 
 
 const filter1DistinctVowel = (char) => {
-    const regex = /[aeiou]/i
     return char.filter((value) => {
+        const regex = /[aeiou]/gi
         const matchs = value.match(regex)
         if (matchs) {
             let leter = matchs[0]
@@ -37,6 +37,16 @@ const filter1DistinctVowel = (char) => {
     })
 }
 
+console.log(filter1DistinctVowel([
+    'Alabama',
+    'Alaska',
+    'Arkansas',
+    'Kansas',
+    'Maryland',
+    'Mississippi',
+    'New Jersey',
+    'Tenneasasee',
+  ]));
 
 const multiFilter = (arrobj) => {
     const regex = /^[aeiou]/i
