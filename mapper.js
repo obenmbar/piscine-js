@@ -40,6 +40,6 @@ const flat = (arr, n = 1) => {
     return arr
 }
 const flatMap = (arr, func) => {
-    const map = map(arr,func)
-    return flat(map,Infinity)
+    const res = map(arr,func)
+    return flat(res)
 }
