@@ -1,25 +1,9 @@
 const longWords = (arr) => {
-  for (let element of arr){
-     if (element.length < 5){
-            return false
-        }
-  }
-    return true
+  return arr.every((x)=> x.length >=5)
 }
 const oneLongWord = (arr) => {
-for (let element of arr){
-      if (element.length >= 10 ){
-        return true
-    }
-}
-return false
+return arr.some((x)=> x.length >=10)
 }
 const noLongWords =(arr) => {
-    for(let val of arr) {
-        if(val.length >7){
-            return false
-        }
-      
-    } 
-     return true
+ return arr.every((x)=> x.length>=7)
 }
