@@ -28,12 +28,13 @@ const fahrenheitToCelsius = (arr) => {
   const result = arr.map((value) => {
     const f = parseInt(value)
     const temp = (f - 32) * 5 / 9
-    const c = Math.round(temp)
+    const c = Math.floor(temp)
     return `${c}°C`
   })
   return result
 }
 
+console.log(fahrenheitToCelsius(['68°F', '59°F', '25°F']));
 
 const trimTemp = (arrobj) => {
   return arrobj.map((value) => {
