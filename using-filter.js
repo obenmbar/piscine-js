@@ -5,10 +5,8 @@ const filterShortStateName = (names) => {
 }
 
 const filterStartVowel = (text) => {
-    const regex = /^[aeiou]/gi
-    return text.filter((value) => {
-        return regex.test(value)
-    })
+    const regex = /^[aeiou]/i
+    return text.filter((value) =>  regex.test(value))
 }
 
 const filter5Vowels = (text) => {
@@ -41,7 +39,7 @@ const filter1DistinctVowel = (char) => {
 
 
 const multiFilter = (arrobj) => {
-    const regex = /^[aeiou]/gi
+    const regex = /^[aeiou]/i
     const regex2 = /[aeiou]/gi
     return arrobj.filter((value) => {
         if (value.capital.length < 8) return false;
