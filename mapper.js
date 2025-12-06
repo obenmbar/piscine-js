@@ -41,5 +41,5 @@ const flat = (arr, n = 1) => {
 }
 const flatMap = (arr, func) => {
     const map = map(arr,func)
-    return flat(map)
+    return flat(map,Infinity)
 }
