@@ -3,11 +3,22 @@ const citiesOnly = (arr) => {
   return result
 }
 
+
+
 const upperCasingStates = (str) => {
-  const result = str.map((value) => value[0].toUpperCase() + value.slice(1))
+  const result = str.map((value) => {
+    const res = value.split(' ')
+    let resu
+    for (va of res) {
+      resu += va[0].toUpperCase() + va.slice(1)
+    }
+    return va
+  })
   return result
 }
-console.log(upperCasingStates(["othmane", "othmane"]))
+
+
+
 const fahrenheitToCelsius = (arr) => {
   const result = arr.map((value) => {
     const f = parseInt(value)
