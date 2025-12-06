@@ -21,17 +21,7 @@ const upperCasingStates = (str) => {
   })
   return result
 }
-console.log(upperCasingStates([
-    'Alabama',
-    'New Jersey',
-    'Alaska',
-    'New York',
-    'California',
-    'New Hampshire',
-    'Ohio',
-    'Texas',
-    'West Virginia',
-  ]))
+
 
 
 const fahrenheitToCelsius = (arr) => {
