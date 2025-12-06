@@ -6,7 +6,7 @@ const filterShortStateName = (names) => {
 
 const filterStartVowel = (text) => {
     const regex = /^[aeiou]/i
-    return text.filter((value) =>  regex.test(value))
+    return text.filter((value) => regex.test(value))
 }
 
 const filter5Vowels = (text) => {
@@ -23,17 +23,11 @@ const filter1DistinctVowel = (char) => {
     return char.filter((value) => {
         const regex = /[aeiou]/gi
         const matchs = value.match(regex)
-        if (matchs) {
-            let leter = matchs[0]
-            for (let va of matchs) {
-                if (va !== leter) {
-                    return false
-                }
-            }
-        } else {
+        if (!matchs) {
             return false
         }
-        return true
+        const vaoiyel =  new Set(matchs.map((val)=> val.toLowerCase()))
+        return vaoiyel.size === 1
     })
 }
 
@@ -46,7 +40,7 @@ console.log(filter1DistinctVowel([
     'Mississippi',
     'New Jersey',
     'Tenneasasee',
-  ]));
+]));
 
 const multiFilter = (arrobj) => {
     const regex = /^[aeiou]/i
