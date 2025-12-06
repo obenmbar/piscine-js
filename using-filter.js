@@ -20,7 +20,7 @@ const filter5Vowels = (text) => {
 
 
 const filter1DistinctVowel = (char) => {
-    const regex = /[aeiou]/gi
+    const regex = /[aeiou]/i
     return char.filter((value) => {
         const matchs = value.match(regex)
         if (matchs) {
@@ -40,7 +40,7 @@ const filter1DistinctVowel = (char) => {
 
 const multiFilter = (arrobj) => {
     const regex = /^[aeiou]/i
-    const regex2 = /[aeiou]/gi
+    const regex2 = /[aeiou]/i
     return arrobj.filter((value) => {
         if (value.capital.length < 8) return false;
         if (regex.test(value.name)) return false;
