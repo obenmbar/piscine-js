@@ -24,7 +24,7 @@ const filter1DistinctVowel = (char) => {
     return char.filter((value) => {
         const matchs = value.match(regex)
         if (matchs) {
-            let leter = matchs[0][0]
+            let leter = matchs[0]
             for (let va of matchs) {
                 if (va !== leter) {
                     return false
