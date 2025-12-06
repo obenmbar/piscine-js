@@ -8,15 +8,28 @@ const citiesOnly = (arr) => {
 const upperCasingStates = (str) => {
   const result = str.map((value) => {
     const res = value.split(' ')
-    let resu
-    for (va of res) {
-      resu += va[0].toUpperCase() + va.slice(1)
+    let resu =''
+    for (let va = 0 ; va <res.length ; va++) {
+      if (va !== res.length -1){
+        resu += res[va][0].toUpperCase() + res[va].slice(1) +' '
+      }
+      resu += res[va][0].toUpperCase() + res[va].slice(1) 
     }
-    return va
+    return resu
   })
   return result
 }
-
+console.log(upperCasingStates([
+    'Alabama',
+    'New Jersey',
+    'Alaska',
+    'New York',
+    'California',
+    'New Hampshire',
+    'Ohio',
+    'Texas',
+    'West Virginia',
+  ]))
 
 
 const fahrenheitToCelsius = (arr) => {
