@@ -1,5 +1,5 @@
-const adder = (arr) => {
-    return arr.reduce((accumulator, value) => accumulator+value ,0)
+const adder = (arr,n) => {
+    return arr.reduce((accumulator, value) => accumulator+value ,n)
 }
 
 const sumOrMul = (arr, n) => arr.reduce((accumulator, value)=>  (value%2 === 0) ? accumulator*value : accumulator+value , n)
