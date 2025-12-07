@@ -1,12 +1,13 @@
 const currify = (func) => {
-  return  (...args) => {
-    if (  args.length >=func.length ){
+  const  newcurrify =(...args) => {
+    if ( args.length >=func.length ){
         return func(...args)
     }else {
-        return (...nextargs)=> {
+        return  (...nextargs)=> {
             let allargs = args.concat(...nextargs)
             return newcurrify(...allargs)
         }
     }
   }
+  return newcurrify
 }
