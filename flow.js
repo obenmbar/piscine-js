@@ -1,5 +1,9 @@
 const flow =(arr) => {
+    const firstfunc = arr[0]
+    const restfunc = arr.slice(1)
     return (...x) =>{
-        return arr.reduce((acc, func) => func(acc),x)
+        const initialisation = firstfunc(...x)
+
+        return rest.reduce((acc, func) => func(acc),initialisation)
     }
 }
