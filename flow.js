@@ -4,6 +4,6 @@ const flow =(arr) => {
     return (...x) =>{
         const initialisation = firstfunc(...x)
 
-        return rest.reduce((acc, func) => func(acc),initialisation)
+        return restfunc.reduce((acc, func) => func(acc),initialisation)
     }
 }
