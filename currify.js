@@ -1,9 +1,9 @@
 const currify = (func) => {
-  return newcurrify =(...args) => {
+  return  (...args) => {
     if (  args.length >=func.length ){
         return func(...args)
     }else {
-        return next =(...nextargs)=> {
+        return (...nextargs)=> {
             let allargs = args.concat(...nextargs)
             return newcurrify(...allargs)
         }
