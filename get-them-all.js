@@ -1,24 +1,42 @@
- export const getArchitects = () => {
-    const architecture = document.getElementsByTagName('a')
-    const nonarchitecture = document.querySelectorAll('*:not(a)')
-    return [architecture , nonarchitecture]
-}
+export const getArchitects = () => {
+
+    const architects = Array.from(document.getElementsByTagName('a'));
+    
+ 
+    const nonArchitects = Array.from(document.querySelectorAll('body > *:not(a)'));
+    
+    return [architects , nonArchitects];
+};
 
 export const getClassical = () => {
-    const classe =  document.getElementsByClassName('classical')
-    const nonclass =  document.querySelectorAll('a:not(.classical)')
-    return [classe, nonclass]
-}
+
+    const classical =  Array.from(document.getElementsByClassName('classical'));
+    
+
+    const nonClassical =  Array.from(document.querySelectorAll('a:not(.classical)'));
+    
+    return [classical, nonClassical];
+};
 
 export const getActive = () => {
-    const activeclasicalarchitectue = document.querySelectorAll('.classical.active')
-    const nonactiveclassical = document.querySelectorAll('.classical:not(.active)')
-    return [activeclasicalarchitectue,nonactiveclassical]
-}
+
+    const activeClassicalArchitects = Array.from(document.querySelectorAll('.classical.active'));
+    
+
+    const nonActiveClassical = Array.from(document.querySelectorAll('.classical:not(.active)'));
+    
+    return [activeClassicalArchitects, nonActiveClassical];
+};
 
 export const getBonannoPisano =()=> {
-    const bonannoPisano = document.getElementById('BonannoPisano')
-    const allclasicalactivze =  document.querySelectorAll('.classical.active')
-    const arr = Array.from(allclasicalactivze).filter((element)=> element.id !=  'BonannoPisano')
-    return [bonannoPisano,arr]
-}
+
+    const bonannoPisano = document.getElementById('BonannoPisano');
+
+    const allClassicalActive =  document.querySelectorAll('.classical.active');
+    
+    const remainingArchitects = Array.from(allClassicalActive).filter(
+        (element) => element.id !== 'BonannoPisano'
+    );
+    
+    return [bonannoPisano, remainingArchitects];
+};
