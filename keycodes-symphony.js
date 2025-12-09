@@ -12,13 +12,14 @@ export const compose = (event) => {
         }
         return;
     }
-    if (pressedKey.match(/^[a-z]$/g)) {
-        const charcode = pressedKey.charCodeAt(0)
+    if (pressedKey.match(/^[a-z]$/i)) {
+        const finalKey = pressedKey.toLowerCase();
+        const charcode = finalKey.charCodeAt(0)
         const hue = charcode * 10
         const color = `hsl(${hue % 360},100%,50%)`
         const notediv = document.createElement('div')
         notediv.className = 'note';
-        notediv.textContent = pressedKey;
+        notediv.textContent = finalKey;
         notediv.style.background = color
         container.appendChild(notediv)
     }
