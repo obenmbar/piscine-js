@@ -1,26 +1,32 @@
-export const compose = (event) => {
-    const pressedKey = event.key
-    const container = document.body;
-    if (pressedKey === "Escape") {
-        document.querySelectorAll('.note').forEach((note) => note.remove())
-        return;
-    }
-    if (pressedKey === 'Backspace') {
-        const last = document.querySelector('.note:last-child')
-        if (last) {
-            last.remove()
+export const compose = () => {
+
+    document.addEventListener("keydown", (e) => {
+  
+        if (e.key >= "a" && e.key <= "z") {
+            const div = document.createElement("div");
+            div.className = "note";
+            div.textContent = e.key;
+
+            const color = e.key.charCodeAt(0) * 10;
+          
+            div.style.background = `hsl(${color % 360}, 70%, 70%)`; 
+
+            document.body.appendChild(div); 
         }
-        return;
-    }
-    if (pressedKey.match(/^[a-z]$/i)) {
-        const finalKey = pressedKey.toLowerCase();
-        const charcode = finalKey.charCodeAt(0)
-        const hue = charcode * 10
-        const color = `hsl(${hue % 360},100%,50%)`
-        const notediv = document.createElement('div')
-        notediv.className = 'note';
-        notediv.textContent = finalKey;
-        notediv.style.background = color
-        container.appendChild(notediv)
-    }
-}
+        
+ 
+        if (e.key === "Backspace") {
+            const notes = document.querySelectorAll(".note");
+            if (notes.length > 0) {
+             
+                notes[notes.length - 1].remove();
+            }
+        }
+
+        
+        if (e.key === "Escape") {
+            const notes = document.querySelectorAll(".note");
+            notes.forEach((div) => div.remove());
+        }
+    });
+};
