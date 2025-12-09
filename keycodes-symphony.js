@@ -1,4 +1,4 @@
-const compose = (event) => {
+export const compose = (event) => {
     const pressedKey = event.key
     const container = document.body;
     if (pressedKey === "Escape") {
