@@ -4,5 +4,5 @@ const invert = (obj) =>  {
     for( let val of keyvalue){
          result.push(val.reverse())
     }
-    return result
+    return Object.fromEntries(result)
 }
