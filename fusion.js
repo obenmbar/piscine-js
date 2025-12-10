@@ -1,6 +1,6 @@
 const fusion = (obj1, obj2) => {
   const result = {}
-  const allkey = [...new Set([...obj1, ...obj2])]
+  const allkey = [...new Set([...Object.keys(obj1), ...Object.keys(obj2)])]
   allkey.forEach((key) => {
     let val1 = obj1[key]
     let val2 = obj2[key]
