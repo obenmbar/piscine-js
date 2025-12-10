@@ -3,7 +3,11 @@ const pick = (obj, arrstr) => {
     const nekey = Object.keys(obj).filter((key) => {
         return arrstr.includes(key)
     })
-    newobj.assign(nekey)
+
+    for(let val of nekey){
+        newobj[val] = obj[val]
+    }
+
     return newobj
 }
 
@@ -13,6 +17,10 @@ const omit = (obj, arrstr) => {
     const nekey = Object.keys(obj).filter((key) => {
         return !arrstr.includes(key)
     })
-    newobj.assign(nekey)
+    
+     for(let val of nekey){
+        newobj[val] = obj[val]
+    }
+
     return newobj
 }
