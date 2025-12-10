@@ -9,7 +9,7 @@ const fusion = (obj1, obj2) => {
     } else if (!obj1.hasOwnProperty(key) && obj2.hasOwnProperty(key)) {
       result[key] = val2
     } else {
-      if (typeof (val1) === "string", typeof (val2) === "string") {
+      if (typeof (val1) === "string"&& typeof (val2) === "string") {
         result[key] = val1 + " " + val2
       } else if (Array.isArray(val1) && Array.isArray(val2)) {
         result[key] = val1.concat(val2)
