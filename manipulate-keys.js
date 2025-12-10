@@ -8,7 +8,7 @@ const filterKeys = (obj, callbackfunc) => {
     return result
 }
 
-const mapkeys = (obj, func) => {
+const mapKeys = (obj, func) => {
     const result = {}
     Object.keys(obj).forEach((key) => {
         result[key] = func(key)
