@@ -1,4 +1,4 @@
-const filterValues = (obj, callbackfunc) => {
+const filterKeys = (obj, callbackfunc) => {
     const result = {}
     Object.keys(obj).forEach((key) => {
         if (callbackfunc(key)) {
@@ -8,14 +8,14 @@ const filterValues = (obj, callbackfunc) => {
     return result
 }
 
-const mapValues = (obj, func) => {
+const mapkeys = (obj, func) => {
     const result = {}
     Object.keys(obj).forEach((key) => {
         result[key] = func(key)
     })
     return result
 }
-const reduceValues = (obj, func, acc = 0)=>{
+const reduceKeys = (obj, func, acc = 0)=>{
     Object.keys(obj).forEach((key) => {
         acc = func(acc, key)
     })
