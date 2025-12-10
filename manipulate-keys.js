@@ -11,7 +11,7 @@ const filterKeys = (obj, callbackfunc) => {
 const mapKeys = (obj, func) => {
     const result = {}
     Object.keys(obj).forEach((key) => {
-        result[key] = func(key)
+        result[key] = obj[func(key)]
     })
     return result
 }
