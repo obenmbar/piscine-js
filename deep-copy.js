@@ -4,6 +4,7 @@ const deepCopy = (value) => {
     }
     const copy = (Array.isArray(value)) ? [] : {}
     for (let key in value) {
-        value[key] = deepCopy(value[key])
+        copy[key] = deepCopy(value[key])
     }
+    return copy
 }
