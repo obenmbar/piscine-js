@@ -52,7 +52,7 @@ const cartTotal = (cart) => {
         
         const calculatedValue = (nutrientValue / 100) * weight;
 
-        return [nutrientName, calculatedValue];
+        return [nutrientName, Number(calculatedValue.toFixed(3))];
     });
 
    
