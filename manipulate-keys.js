@@ -15,10 +15,11 @@ const mapKeys = (obj, func) => {
     })
     return result
 }
-const reduceKeys = (obj, func, acc = '')=>{
-    Object.keys(obj).forEach((key) => {
-        acc = func(acc, key)
-    })
-
-    return acc
+const reduceKeys = (obj, func, acc) => {
+    const keys = Object.keys(obj)
+    if (acc === undefined) {
+        return keys.reduce(func)
+    } else {
+        return keys.reduce(func, acc)
+    }
 }
