@@ -1,18 +1,18 @@
 const filterEntries = (obj, calback) => {
     const keyvalue = Object.entries(obj)
-    const newarr = keyvalue.filter(calback(keyvalue))
+    const newarr = keyvalue.filter(calback())
     return Object.fromEntries(newarr)
 }
 
 const mapEntries = (obj, calback) => {
     const keyvalue = Object.entries(obj)
-    const mapp = keyvalue.map(calback(keyvalue))
+    const mapp = keyvalue.map(calback())
     return Object.fromEntries(mapp)
 }
 
 const reduceEntries = (obj, calback, acc = 0) => {
     const keyvalue = Object.entries(obj)
-    acc = keyvalue.reduce(calback(keyvalue), acc)
+    acc = keyvalue.reduce(calback(), acc)
     return acc
 }
 
