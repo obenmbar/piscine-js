@@ -27,14 +27,14 @@ const nutritionDB = {
 }
 
 const totalCalories = (cart) => {
-    const acc = reduceEntries(cart, (acc, entrie) => {
+    return  reduceEntries(cart, (acc, entrie) => {
         const key = entrie[0]
         const value = entrie[1]
         const coloriepar100 = nutritionDB[key].calories
         const totaleitem = (coloriepar100 / 100) * value
         return acc += totaleitem
     }, 0)
-    return acc
+   
 }
 
 const lowCarbs = (cart) => {
