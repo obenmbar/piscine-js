@@ -17,14 +17,14 @@ const reduceEntries = (obj, calback, acc = 0) => {
 }
 
 const totalCalories = (cart) => {
-    return  reduceEntries(cart, (acc, entrie) => {
+    const res =  reduceEntries(cart, (acc, entrie) => {
         const key = entrie[0]
         const value = entrie[1]
         const coloriepar100 = nutritionDB[key].calories
         const totaleitem = (coloriepar100 / 100) * value
         return acc += totaleitem
     }, 0)
-   
+   return Number(res.toFixed(3))
 }
 
 const lowCarbs = (cart) => {
