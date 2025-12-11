@@ -9,14 +9,14 @@ const replica = (target, ...obj) => {
                 if (!isobject(target[key])) {
                     target[key] = {}
                 }
-                replica(terget[key], val)
+                replica(target[key], val)
             } else if (Array.isArray(val)) {
                 if (!Array.isArray(target[key])) {
                     target[key] = []
                 }
                 replica(target[key], val)
             } else {
-                terget[key] = val
+                target[key] = val
             }
         }
     })
