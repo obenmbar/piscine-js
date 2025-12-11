@@ -12,7 +12,7 @@ const mapEntries = (obj, calback) => {
 
 const reduceEntries = (obj, calback, acc = 0) => {
     const keyvalue = Object.entries(obj)
-    const acc = keyvalue.reduce(calback(keyvalue), acc)
+    acc = keyvalue.reduce(calback(keyvalue), acc)
     return acc
 }
 const nutritionDB = {
