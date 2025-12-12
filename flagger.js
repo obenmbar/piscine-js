@@ -15,7 +15,7 @@ const flags = (obj) => {
             if (result.description === ''){
                  result.description = des
             }else{
-                 result.description += ', ' + des
+                 result.description +='\n' + des
             }
                
         })
@@ -26,7 +26,7 @@ const flags = (obj) => {
             if (result.description === ''){
                  result.description = des
             }else{
-                 result.description += ', ' + des
+                 result.description += '\n' + des
             }
                
         })
