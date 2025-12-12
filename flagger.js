@@ -1,4 +1,4 @@
-const flag = (obj) => {
+const flags = (obj) => {
     const result = { alias: {}, description: '' }
 
     Object.keys(obj).forEach((key) => {
