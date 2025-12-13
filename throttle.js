@@ -27,7 +27,7 @@ const startCooldown = () => {
         }
     },wait)
 }
-}
+
 return function(...args){
     if (timer){
         savedargs = args
@@ -41,4 +41,5 @@ return function(...args){
         savedthis = this
     }
  startCooldown()
+}
 }
