@@ -33,8 +33,4 @@ const flags = (obj) => {
     }
     return result
 }
-console.log(flags({
-  multiply: 'multiply the values',
-  divide: 'divides the values',
-  help: ['divide']
-}));
+
