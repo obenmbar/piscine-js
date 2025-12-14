@@ -11,35 +11,41 @@ function throttle(func, wait) {
         }, wait)
     }
 }
-function opThrottle (func,wait,option={}){
-let timer = null
-let savedargs = null
-let savedthis = null
-const startCooldown = () => {
-    timer =  setTimeout(()=> {
-        if(option.trailing!== false && savedargs){
-            func.apply(savedthis,savedargs)
-            savedargs = null
-            savedthis=null
-            startCooldown()
-        }else{
-            timer = null
-        }
-    },wait)
-}
+function opThrottle(func, wait, options = {}) {
+    let timer = null;
+    let lastTime = 0; 
 
-return function(...args){
-    if (timer){
-        savedargs = args
-        savedthis = this
-        return
-    }
-    if (option.leading !== false){
-        func.apply(this,args)
-    }else{
-        savedargs = args
-        savedthis = this
-    }
- startCooldown()
-}
+    return function(...args) {
+        const now = Date.now();
+
+        
+        if (!lastTime && options.leading === false) {
+            lastTime = now;
+        }
+
+        const remaining = wait - (now - lastTime);
+        
+        const context = this;
+
+     
+        if (remaining <= 0 || remaining > wait) {
+            if (timer) {
+                clearTimeout(timer);
+                timer = null;
+            }
+            
+            lastTime = now;
+            func.apply(context, args);
+        } 
+    
+        else if (!timer && options.trailing !== false) {
+            timer = setTimeout(() => {
+            
+                lastTime = options.leading === false ? 0 : Date.now();
+                
+                timer = null;
+                func.apply(context, args);
+            }, remaining);
+        }
+    };
 }
