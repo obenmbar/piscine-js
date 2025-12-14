@@ -11,7 +11,7 @@ const interpolation = (obj = { step, start, end, callback, duration }) => {
     let id = setInterval(() => {
         if (curentstep < step) {
             let x = start + (curentstep * delta)
-            let y = curentstep++ * delay
+            let y = ++curentstep * delay
             callback([x, y])
            
         } else {
