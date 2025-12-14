@@ -8,22 +8,42 @@ function throttle(func, delay) {
   };
 }
 function opThrottle(func, delay, { leading = true, trailing = false } = {}) {
-  let timeout, lastArgs, lastThis;
-  
+  let timeout = null;
+  let lastArgs = null;
+  let lastThis = null;
+
   return function(...args) {
+    
     lastArgs = args;
     lastThis = this;
+
     
-    if (!timeout && leading) {
-      func.apply(this, args);
-    }
-    
-    clearTimeout(timeout);
-    timeout = setTimeout(() => {
-      if (trailing && lastArgs) {
-        func.apply(lastThis, lastArgs);
+    if (!timeout) {
+      
+      
+      if (leading) {
+        func.apply(this, args);
+        
+        lastArgs = null; 
       }
-      timeout = lastArgs = null;
-    }, delay);
+
+      
+      const startCoolDown = () => {
+        timeout = setTimeout(() => {
+          
+          if (trailing && lastArgs) {
+            func.apply(lastThis, lastArgs);
+            lastArgs = null; 
+            
+            startCoolDown(); 
+          } else {
+            
+            timeout = null;
+          }
+        }, delay);
+      };
+
+      startCoolDown();
+    }
   };
 }
