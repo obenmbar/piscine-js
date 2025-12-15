@@ -14,7 +14,7 @@ const retry = (count, calback) =>{
 }
 
  const timeout = (delay,callback) => {
-    return function (...args) {
+    return  async function (...args) {
         const timelimit =  new Promise((resolve,reject)=> {
             setTimeout(()=> {
                 reject(new Error("timeout"))
