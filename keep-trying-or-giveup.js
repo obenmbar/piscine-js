@@ -17,7 +17,7 @@ const retry = (count, calback) =>{
     return function (...args) {
         const timelimit =  new Promise((resolve,reject)=> {
             setTimeout(()=> {
-                reject(new Error("boom"))
+                reject(new Error("timeout"))
             },delay)
         })
        return  Promise.race([callback(...args),timelimit])
