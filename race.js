@@ -15,6 +15,8 @@ const race = (arr = []) => {
 const some = (promise, count) => {
     if ( count === 0) {
         return Promise.resolve(undefined)
+    }else if (promise.length===0){
+        return []
     }
     return new Promise((resolve, reject) => {
          const result = []
