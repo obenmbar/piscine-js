@@ -20,6 +20,6 @@ const retry = (count, calback) =>{
                 reject(new Error("boom"))
             },delay)
         })
-        Promise.race([callback(...args),timelimit])
+       return  Promise.race([callback(...args),timelimit])
     }
  }
