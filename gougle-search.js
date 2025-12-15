@@ -11,11 +11,15 @@ const gougleSearch = async (q) => {
     const video =  queryServers("video",q)
     const image =  queryServers("image",q)
      const all = Promise.all([web,video,image])
-      const settime =  new Promise((resolve,reject)=> {
+      const settime =  new Promise((_,reject)=> {
         setTimeout(()=> {
          reject(new Error('timeout'))
         },80)
       })
-       const result =  await Promise.all([settime,all])
-       return result
+       const result =  await Promise.all([all,settime])
+       return {
+        web:result[0],
+        image:result[3],
+        video: result[2]
+       }
   }
