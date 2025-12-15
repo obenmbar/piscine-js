@@ -16,10 +16,10 @@ const gougleSearch = async (q) => {
          reject(new Error('timeout'))
         },80)
       })
-       const result =  await Promise.all([all,settime])
+       const result =  await Promise.race([all,settime])
        return {
         web:result[0],
-        image:result[3],
-        video: result[2]
+        image:result[2],
+        video: result[1]
        }
   }
