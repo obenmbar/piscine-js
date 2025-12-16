@@ -13,25 +13,24 @@ const race = (arr = []) => {
     )
 }
 const some = (promise, count) => {
-    if ( count === 0) {
-       return []
-    }else if (promise.length===0){
-          return Promise.resolve(undefined)
-       
+    if (count === 0) {
+        return Promise.resolve(undefined)
+    } else if (promise.length === 0) {
+        return []
     }
     return new Promise((resolve, reject) => {
-         const result = []
-         let  cont = 0
-         promise.forEach(element => {
-            Promise.resolve(element).then((value)=> {
+        const result = []
+        let cont = 0
+        promise.forEach(element => {
+            Promise.resolve(element).then((value) => {
                 result.push(value)
                 cont++
-                if (cont === count){
+                if (cont === count) {
                     resolve(result)
                 }
-            }).catch(err=> {
+            }).catch(err => {
                 reject(err)
             })
-         })
+        })
     })
 }
