@@ -13,6 +13,7 @@ try {
         let arr2 = word.split('_')
         return arr2.reverse().join(' ')
     })
+    result.sort()
     result.forEach((element, i) => {
         console.log(`${i + 1}. ${element}`);
 
