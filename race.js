@@ -17,7 +17,7 @@ const some = (promise, count) => {
         return []
     }
     return new Promise((resolve, reject) => {
-        const result = []
+        let result = []
         let cont = 0
         promise.forEach((element, i) => {
             Promise.resolve(element).then((value) => {
