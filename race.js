@@ -15,15 +15,20 @@ const race = (arr = []) => {
 const some = (promise, count) => {
     if (count === 0 || promise.length === 0) {
         return []
-    } 
+    }
     return new Promise((resolve, reject) => {
         const result = []
         let cont = 0
-        promise.forEach(element => {
+        promise.forEach((element, i) => {
             Promise.resolve(element).then((value) => {
-                result.push(value)
+                result.push({
+                    index: i,
+                    valuee: value
+                })
                 cont++
                 if (cont === count) {
+                    result.sort((a,b) => a.index - b.index)
+                    result = result.map((obj)=> obj.valuee)
                     resolve(result)
                 }
             }).catch(err => {
