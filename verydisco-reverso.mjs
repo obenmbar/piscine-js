@@ -22,7 +22,7 @@ const func = (content) => {
 
 
 try {
-   const text =   await fs.readFile('verydisco.txt', "utf-8")
+   const text =   await fs.readFile(arg, "utf-8")
    let  result =  func(text)
     console.log( result.join(' '));
     
