@@ -1,7 +1,7 @@
 import http from 'http'
 import fs from 'fs/promises'
 import path from 'path'
-import { json } from 'stream/consumers'
+
 
 const server = http.createServer((req, res) => {
     res.setHeader('content-type', 'application/json')
@@ -13,13 +13,13 @@ const server = http.createServer((req, res) => {
     const patern = req.url.slice(1)
     if (patern === 'favicon.ico') {
         res.statusCode = 404
-        res.end()
+        res.end({error : 'no patern'})
         return
     }
     let otiriser = req.headers.authorization
     if (!otiriser) {
         res.statusCode = 401
-        res.end()
+        res.end(JSON.stringify({error : 'Unauthorized'}))
         return
     }
     otiriser = otiriser.split(' ')[1]
