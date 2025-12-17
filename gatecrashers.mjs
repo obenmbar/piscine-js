@@ -13,7 +13,7 @@ const server = http.createServer((req, res) => {
     const patern = req.url.slice(1)
     if (patern === 'favicon.ico') {
         res.statusCode = 404
-        res.end({error : 'no patern'})
+        res.end(JSON.stringify({error : 'no patern'}))
         return
     }
     let otiriser = req.headers.authorization
