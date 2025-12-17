@@ -1,10 +1,14 @@
 import http from 'http'
-import fs from "fs"
+import fs from "fs/promises"
 import path from "path"
 const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json')
     let patern = req.url.slice(1)
-     if (patern ===  'favicon.ico') return ;
+     if (patern ===  'favicon.ico') {
+        res.statusCode = 404
+        res.end()
+        return
+     }
     patern = path.join('guests', patern + '.json')
     try {
         let content = await fs.readFile(patern, 'utf-8')
