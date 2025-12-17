@@ -47,7 +47,7 @@ const server = http.createServer((req, res) => {
             const maybuffer = Buffer.concat(debi)
             const content = maybuffer.toString()
             await fs.writeFile(filepath, content)
-            res.statusCode = 201
+            res.statusCode = 200
             res.end(content)
         } catch (err) {
             res.statusCode = 500
