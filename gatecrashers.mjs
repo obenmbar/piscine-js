@@ -8,77 +8,58 @@ const server = http.createServer((req, res) => {
 
     
     if (req.method !== 'POST') {
-        res.statusCode = 500
+        res.statusCode = 405 
         res.end(JSON.stringify({ error: 'method not allowed' }))
         return
     }
 
     
     const guestName = req.url.slice(1)
-    if (guestName === 'favicon.ico') {
+    if (!guestName || guestName === 'favicon.ico') {
         res.statusCode = 404
         res.end(JSON.stringify({ error: 'not found' }))
         return
     }
 
     
-    
-    
-    
-
     const authHeader = req.headers['authorization']
-
-    
     if (!authHeader) {
         res.statusCode = 401
         res.setHeader('WWW-Authenticate', 'Basic realm="Guests"')
-        res.end(JSON.stringify({ error: 'Unauthorized' }))
+        res.end(JSON.stringify({ error: 'Authorization Required' }))
         return
     }
 
-    
-    const encoded = authHeader.split(' ')[1] 
-
-    
-    if (!encoded) {
+    const [scheme, encoded] = authHeader.split(' ')
+    if (scheme !== 'Basic' || !encoded) {
         res.statusCode = 401
-        res.end(JSON.stringify({ error: 'Unauthorized' }))
+        res.end(JSON.stringify({ error: 'Authorization Required' }))
         return
     }
 
-    
     const decoded = Buffer.from(encoded, 'base64').toString('utf-8')
     const [name, password] = decoded.split(':')
+    const authorizedFriends = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young']
 
-    const amis = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young']
-
-    
-    if (!amis.includes(name) || password !== 'abracadabra') {
+    if (!authorizedFriends.includes(name) || password !== 'abracadabra') {
         res.statusCode = 401
         res.setHeader('WWW-Authenticate', 'Basic realm="Guests"')
-        res.end(JSON.stringify({ error: 'Unauthorized' }))
+        res.end(JSON.stringify({ error: 'Authorization Required' }))
         return
     }
 
     
-    
-    
-    
-
-    const filepath = path.join('guests', guestName + '.json')
     const bodyParts = []
-
-    req.on('data', (chunk) => {
-        bodyParts.push(chunk)
-    })
+    req.on('data', (chunk) => bodyParts.push(chunk))
 
     req.on('end', async () => {
         try {
+            const content = Buffer.concat(bodyParts).toString()
             
-            const buffer = Buffer.concat(bodyParts)
-            const content = buffer.toString() 
-
             
+            await fs.mkdir('guests', { recursive: true })
+            
+            const filepath = path.join('guests', `${guestName}.json`)
             await fs.writeFile(filepath, content)
 
             
@@ -92,10 +73,7 @@ const server = http.createServer((req, res) => {
     })
 })
 
-server.on('error', (err) => {
-   console.error('Server error:', err)
-})
-
-server.listen(5000, () => {
-    console.log('server started on port 5000');
+const PORT = 5000
+server.listen(PORT, () => {
+    console.log(`server started on port ${PORT}`)
 })
