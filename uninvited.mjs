@@ -30,7 +30,7 @@ const server = http.createServer((req, res) => {
             res.end(content)
         } catch (err) {
             res.statusCode = 500
-            res.end(JSON.stringify({ error: "internall server error" }))
+            res.end(JSON.stringify({ error: "server failed" }))
         }
     })
 
@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
 
 server.on('error', err => {
     res.statusCode = 500
-    res.end(JSON.stringify({ error: `internall server error,${err}` }))
+    res.end(JSON.stringify({ error: 'server failed' }))
 })
 
 
