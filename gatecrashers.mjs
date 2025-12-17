@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
     const amis = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young']
     if (!amis.includes(name) || password !== 'abracadabra') {
         res.statusCode = 401
-        res.end(JSON.stringify({ error: 'unothiriser' }))
+        res.end(JSON.stringify({ error: 'Unauthorized' }))
         return
     }
 
